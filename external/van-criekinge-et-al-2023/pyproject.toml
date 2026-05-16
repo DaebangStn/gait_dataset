@@ -1,0 +1,11 @@
+[project]
+name = "full-body-motion-capture-gait-138-adults-50-stroke-survivors"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ezc3d",
+    "matplotlib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+]

@@ -1,0 +1,25 @@
+[project]
+name = "gait-datasets"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ezc3d",
+    "matplotlib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "scipy",
+]
+
+[project.scripts]
+plot-step-length-cadence = "gait_datasets.step_length_cadence:main"
+plot-schreiber-2019 = "gait_datasets.datasets.schreiber_2019:main"
+plot-tim-2022 = "gait_datasets.datasets.tim_2022:main"
+plot-van-criekinge-2023 = "gait_datasets.datasets.van_criekinge_2023:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

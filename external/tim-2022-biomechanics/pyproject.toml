@@ -1,0 +1,11 @@
+[project]
+name = "human-walking-biomechanics"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "ezc3d>=1.7.0",
+    "matplotlib",
+    "openpyxl",
+    "pandas",
+    "scipy",
+]
