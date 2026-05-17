@@ -11,19 +11,20 @@ import numpy as np
 import pandas as pd
 
 from gait_datasets.paths import dataset_data_dir, dataset_output_dir
+from gait_datasets.resources import resolve
 
 DATASET = "van-criekinge-et-al-2023"
-DATA_DIR = dataset_data_dir(DATASET)
+DATA_DIR = resolve("@ds:vc")
 OUT_DIR = dataset_output_dir(DATASET, "step_length_cadence")
 
 ARCHIVES = {
-    "able-bodied": DATA_DIR / "138_HealthyPiG.zip",
-    "stroke": DATA_DIR / "50_StrokePiG.zip",
+    "able-bodied": dataset_data_dir(DATASET) / "138_HealthyPiG.zip",
+    "stroke": dataset_data_dir(DATASET) / "50_StrokePiG.zip",
 }
 
 EXTRACTED_DIRS = {
-    "able-bodied": DATA_DIR / "c3d_healthy" / "138_HealthyPiG_10.05",
-    "stroke": DATA_DIR / "c3d_stroke" / "50_StrokePiG",
+    "able-bodied": DATA_DIR / "healthy",
+    "stroke": DATA_DIR / "stroke",
 }
 
 OUT_STRIDES = OUT_DIR / "step_length_cadence_by_stride.csv"
@@ -61,7 +62,7 @@ def subject_sort_key(subject: str) -> tuple[str, int]:
 def iter_dynamic_c3ds(root: Path) -> list[Path]:
     c3ds = []
     for path in root.rglob("*.c3d"):
-        if "cal" in path.stem.lower() or path.stem.endswith("(0)"):
+        if path.stem.lower() == "calibration" or "cal" in path.stem.lower() or path.stem.endswith("(0)"):
             continue
         c3ds.append(path)
     return sorted(c3ds, key=lambda p: (subject_sort_key(p.parent.name), p.name))

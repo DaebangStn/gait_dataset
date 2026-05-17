@@ -8,14 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from gait_datasets.paths import dataset_data_dir, dataset_output_dir
+from gait_datasets.paths import dataset_output_dir
+from gait_datasets.resources import resolve
 
 DATASET = "schreiber-2019-gait"
-DATA_ROOT = (
-    dataset_data_dir(DATASET)
-    / "c3d"
-    / "A multimodal dataset of human gait at different walking speeds"
-)
+DATA_ROOT = resolve("@ds:schr/c3d")
 OUT_DIR = dataset_output_dir(DATASET, "step_length_cadence")
 
 CONDITION_LABELS = {
@@ -61,10 +58,10 @@ def marker_position_at(points: np.ndarray, marker_index: int, time_s: float, rat
 
 
 def subject_condition_trial(path: Path) -> tuple[str, str, int] | None:
-    match = re.match(r"(?P<subject>\d{7})_(?P<condition>C[1-5])_(?P<trial>\d+)\.c3d$", path.name)
+    match = re.match(r"(?P<condition>C[1-5])_(?P<trial>\d+)\.c3d$", path.name)
     if not match:
         return None
-    return match.group("subject"), match.group("condition"), int(match.group("trial"))
+    return path.parent.name, match.group("condition"), int(match.group("trial"))
 
 
 def compute_trial(path: Path) -> list[dict[str, object]]:
@@ -201,7 +198,7 @@ def plot_by_subject(df: pd.DataFrame, out_path: Path) -> None:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, object]] = []
-    for path in sorted(DATA_ROOT.rglob("*_C[1-5]_*.c3d")):
+    for path in sorted(DATA_ROOT.rglob("C[1-5]_*.c3d")):
         rows.extend(compute_trial(path))
 
     if not rows:

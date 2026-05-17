@@ -12,6 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
+migrate-ds-layout = "gait_datasets.migrate_ds_layout:main"
 plot-step-length-cadence = "gait_datasets.step_length_cadence:main"
 plot-schreiber-2019 = "gait_datasets.datasets.schreiber_2019:main"
 plot-tim-2022 = "gait_datasets.datasets.tim_2022:main"

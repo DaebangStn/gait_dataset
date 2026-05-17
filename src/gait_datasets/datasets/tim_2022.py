@@ -5,10 +5,11 @@ import numpy as np
 import pandas as pd
 import scipy.io as sio
 
-from gait_datasets.paths import dataset_data_dir, dataset_output_dir
+from gait_datasets.paths import dataset_output_dir
+from gait_datasets.resources import resolve
 
 DATASET = "tim-2022-biomechanics"
-SUMMARY_MAT = dataset_data_dir(DATASET) / "analysis" / "Wsoft_27-Jan-2023.mat"
+SUMMARY_MAT = resolve("@ds:tim/analysis/Wsoft_27-Jan-2023.mat")
 OUT_DIR = dataset_output_dir(DATASET, "step_length_cadence")
 OUT_CSV = OUT_DIR / "step_length_cadence_by_trial.csv"
 OUT_PNG = OUT_DIR / "step_length_cadence.png"
