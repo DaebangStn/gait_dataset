@@ -38,6 +38,7 @@ The project exposes a ResourceManager-style dataset namespace:
 
 ```text
 @ds:schr/c3d/2014001/C4_01.c3d
+@ds:schr/metadata/participants.csv
 @ds:vc/healthy/SUBJ001/trial01.c3d
 @ds:vc/stroke/TVC006/trial01.c3d
 @ds:tim/v3d/P001/T01.mat
