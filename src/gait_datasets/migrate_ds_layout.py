@@ -159,6 +159,38 @@ def migrate_schreiber(target: Path, mode: str) -> list[ResourceRow]:
         )
 
     link_doc(SOURCE_DOCS / "papers" / "schreiber-2019-gait-paper.pdf", target / dataset / "paper.pdf", mode)
+    metadata_sources = [
+        (
+            SOURCE_DOCS / "schreiber-2019-gait" / "participants.csv",
+            target / dataset / "metadata" / "participants.csv",
+            "@ds:schr/metadata/participants.csv",
+            "metadata",
+        ),
+        (
+            SOURCE_DOCS / "schreiber-2019-gait" / "anthropometric-and-demographic-information.pdf",
+            target / dataset / "docs" / "anthropometric-and-demographic-information.pdf",
+            "@ds:schr/docs/anthropometric-and-demographic-information.pdf",
+            "documentation",
+        ),
+    ]
+    for source_path, dst, uri, trial_kind in metadata_sources:
+        if not source_path.exists():
+            continue
+        place_resource(dst, source_path, mode)
+        rows.append(
+            ResourceRow(
+                dataset=dataset,
+                group="",
+                subject="",
+                condition="",
+                trial="",
+                trial_kind=trial_kind,
+                uri=uri,
+                path=dst,
+                source_path=source_path.resolve(),
+                source_filename=source_path.name,
+            )
+        )
     return rows
 
 
